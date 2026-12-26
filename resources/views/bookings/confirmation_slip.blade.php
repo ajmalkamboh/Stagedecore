@@ -69,6 +69,9 @@
         <!-- Business Header -->
         <div class="row align-items-center border-bottom-heavy pb-3 mb-3">
             <div class="col-8">
+                @if($settings->logo_path)
+                <img src="{{ asset('storage/' . $settings->logo_path) }}" alt="Logo" style="max-height: 48px;" class="mb-2">
+                @endif
                 <h3 class="fw-bolder text-primary mb-1">{{ $settings->business_name }}</h3>
                 <div class="text-secondary small">{{ $settings->address }}</div>
                 <div class="text-secondary small">

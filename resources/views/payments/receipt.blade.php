@@ -63,6 +63,9 @@
         <!-- Business Info & Receipt Number -->
         <div class="receipt-header row align-items-center">
             <div class="col-7">
+                @if($settings->logo_path)
+                <img src="{{ asset('storage/' . $settings->logo_path) }}" alt="Logo" style="max-height: 48px;" class="mb-2">
+                @endif
                 <h4 class="fw-bolder text-primary mb-1">{{ $settings->business_name }}</h4>
                 <div class="text-secondary small">{{ $settings->address }}</div>
                 <div class="text-secondary small">

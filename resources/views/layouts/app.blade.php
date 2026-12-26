@@ -56,10 +56,14 @@
                             <span class="navbar-toggle-icon"><span class="toggle-line"></span></span>
                         </button>
                     </div>
-                    <a class="navbar-brand" href="{{ route('dashboard') }}">
+                    <a class="navbar-brand flex-grow-1 overflow-hidden" href="{{ route('dashboard') }}">
                         <div class="d-flex align-items-center py-3">
-                            <span class="fas fa-crown text-warning fs-3 me-2"></span>
-                            <span class="font-sans-serif fw-bolder fs-3 text-primary">{{ Str::limit($globalSettings->business_name ?? 'StageDecor', 16) }}</span>
+                            @if(!empty($globalSettings?->logo_path))
+                            <img src="{{ asset('storage/' . $globalSettings->logo_path) }}" alt="{{ $globalSettings->business_name ?? 'Logo' }}" class="me-2 rounded flex-shrink-0" style="max-height: 28px; width: auto; object-fit: contain;">
+                            @else
+                            <span class="fas fa-crown text-warning fs-8 me-2 flex-shrink-0"></span>
+                            @endif
+                            <span class="font-sans-serif fw-bolder fs-9 text-primary text-truncate" title="{{ $globalSettings->business_name ?? 'StageDecor' }}">{{ $globalSettings->business_name ?? 'StageDecor' }}</span>
                         </div>
                     </a>
                 </div>
@@ -206,7 +210,14 @@
                         <span class="navbar-toggle-icon"><span class="toggle-line"></span></span>
                     </button>
                     <a class="navbar-brand me-1 me-sm-3 d-xl-none" href="{{ route('dashboard') }}">
-                        <div class="d-flex align-items-center"><span class="fas fa-crown text-warning fs-3 me-2"></span><span class="font-sans-serif fw-bolder">{{ Str::limit($globalSettings->business_name ?? 'StageDecor', 14) }}</span></div>
+                        <div class="d-flex align-items-center">
+                            @if(!empty($globalSettings?->logo_path))
+                            <img src="{{ asset('storage/' . $globalSettings->logo_path) }}" alt="{{ $globalSettings->business_name ?? 'Logo' }}" class="me-2 rounded flex-shrink-0" style="max-height: 26px; width: auto; object-fit: contain;">
+                            @else
+                            <span class="fas fa-crown text-warning fs-8 me-2 flex-shrink-0"></span>
+                            @endif
+                            <span class="font-sans-serif fw-bolder fs-9 text-primary text-truncate" style="max-width: 160px;">{{ $globalSettings->business_name ?? 'StageDecor' }}</span>
+                        </div>
                     </a>
 
                     <div class="d-none d-md-flex align-items-center">

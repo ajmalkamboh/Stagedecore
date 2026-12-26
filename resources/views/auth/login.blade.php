@@ -18,9 +18,13 @@
         <div class="row flex-center">
             <div class="col-sm-10 col-md-8 col-lg-6 col-xl-5 col-xxl-4">
                 <div class="text-center mb-4">
+                    @if(!empty($settings?->logo_path))
+                    <img src="{{ asset('storage/' . $settings->logo_path) }}" alt="{{ $settings->business_name ?? 'Logo' }}" class="mb-2 rounded" style="max-height: 60px; width: auto; object-fit: contain;">
+                    @else
                     <div class="d-inline-flex align-items-center justify-content-center bg-primary text-white rounded-circle mb-2" style="width: 60px; height: 60px;">
                         <span class="fas fa-crown fs-2 text-warning"></span>
                     </div>
+                    @endif
                     <h3 class="fw-bolder text-primary mb-1">{{ $settings->business_name ?? 'Stage Decor' }}</h3>
                     <p class="text-600 mb-0">Stage Decoration Booking &amp; Management System</p>
                 </div>
